@@ -4,10 +4,13 @@ Content-Type: application/json
 
 {
   "phoneNumber": "998910171231",
-  "amount": 5600,
-  "ownerId": "d45dd6d8-3ffe-49e0-904a-8a553de5afad"
+  "amount": 13000,
+  "ownerId": "6c501928-899c-4498-890e-ac2305416c1c"
 }
 
 ### Get card list by phoneNumber
 GET localhost:8082/api/v1/card/phone/998910171231
 correlation-id: "asdasdas"
+
+###
+GET http://localhost:8082/api/v1/card/e7a4fb35-f02b-45b9-a054-9476b59c6f0b/detail

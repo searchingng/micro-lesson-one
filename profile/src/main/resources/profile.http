@@ -21,7 +21,7 @@ GET localhost:8081/api/v1/profile/c36fc968-08e0-4927-b13d-43793eb6dd34/detail
 correlation-id: "dasda"
 
 ### Using Gateway - Profile detail
-GET localhost:8072/profile/api/v1/profile/c36fc968-08e0-4927-b13d-43793eb6dd34/detail
+GET localhost:8081/api/v1/profile/6c501928-899c-4498-890e-ac2305416c1c/detail
 
 ### Using Gateway - Profile detail 2
 GET localhost:8072/api/v1/profile/c36fc968-08e0-4927-b13d-43793eb6dd34/detail

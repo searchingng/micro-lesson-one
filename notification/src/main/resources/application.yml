@@ -6,7 +6,7 @@ spring:
     username: "${SPRING_DATASOURCE_USERNAME:ms_user}"
     password: "${SPRING_DATASOURCE_PASSWORD:ms_user_pswd}"
   jpa:
-    hibernate.ddl-auto: create
+    hibernate.ddl-auto: update
     show-sql: true
   profiles:
     active: "dev"
@@ -24,3 +24,20 @@ eureka:
     registerWithEureka: true
     serviceUrl:
       defaultZone: http://localhost:8070/eureka/
+
+management:
+  endpoints:
+    web.exposure.include: "*"
+  endpoint:
+    health.probes.enabled: true
+  health:
+    readiness-state.enabled: true
+    liveness-state.enabled: true
+  info:
+    env.enabled: true
+
+info:
+  app:
+    name: ${spring.application.name}
+    description: "Notification service description"
+    version: "1.0.0"

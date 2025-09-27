@@ -1,8 +1,8 @@
 package dasturlash.uz.profile.service;
 
 import dasturlash.uz.profile.dto.*;
-import dasturlash.uz.profile.dto.card.CardDTO;
-import dasturlash.uz.profile.dto.transaction.NotificationDTO;
+import dasturlash.uz.profile.dto.card.CardDetailDTO;
+import dasturlash.uz.profile.dto.notification.NotificationDTO;
 import dasturlash.uz.profile.entity.ProfileEntity;
 import dasturlash.uz.profile.enums.ProfileRoleEnum;
 import dasturlash.uz.profile.enums.ProfileStatus;
@@ -27,6 +27,10 @@ public class ProfileService {
     private ProfileRoleService profileRoleService;
     @Autowired
     private BCryptPasswordEncoder bCryptPasswordEncoder;
+    @Autowired
+    private CardFeignClient cardFeignClient;
+    @Autowired
+    private NotificationClient notificationClient;
 
     public ProfileDTO create(ProfileDTO profile) {
         Optional<ProfileEntity> optional = profileRepository.findByPhoneNumberAndVisibleIsTrue(profile.getPhoneNumber());
@@ -186,9 +190,16 @@ public class ProfileService {
         dto.setSurname(entity.getSurname());
         dto.setPhoneNumber(entity.getPhoneNumber());
         // set card list
+        ResponseEntity<List<CardDetailDTO>> cardResponse = cardFeignClient.getCardDetailsByOwnerId(entity.getId());
+        if (cardResponse.getStatusCode().is2xxSuccessful()) {
+            dto.setCardList(cardResponse.getBody());
+        }
 
         // set notification list
-
+        ResponseEntity<List<NotificationDTO>> notificationResponse = notificationClient.getNotificationsByPhoneNumber(entity.getPhoneNumber());
+        if (notificationResponse.getStatusCode().is2xxSuccessful()) {
+            dto.setNotificationList(notificationResponse.getBody());
+        }
         return dto;
     }
 }

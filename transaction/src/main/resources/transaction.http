@@ -11,3 +11,16 @@ my top secret value to be encrypted
 
 ### Using Gateway  - Get message
 GET localhost:8072/api/v1/transaction/message
+
+###
+POST http://localhost:8083/api/v1/transaction
+Content-Type: application/json
+
+{
+  "fromCardId": "e7a4fb35-f02b-45b9-a054-9476b59c6f0b",
+  "toCardId": "71355970-7804-466c-b0f9-f93918a1c183",
+  "amount": "100"
+}
+
+###
+GET http://localhost:8083/api/v1/transaction/card/e7a4fb35-f02b-45b9-a054-9476b59c6f0b?size=5&page=0

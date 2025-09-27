@@ -2,10 +2,14 @@ package dasturlash.uz.transaction.service;
 
 import dasturlash.uz.transaction.dto.TransactionCreateDTO;
 import dasturlash.uz.transaction.dto.TransactionDTO;
+import dasturlash.uz.transaction.dto.card.CardDTO;
 import dasturlash.uz.transaction.entity.TransactionsEntity;
 import dasturlash.uz.transaction.enums.TransactionStatusEnum;
 import dasturlash.uz.transaction.repository.TransactionRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,9 +24,8 @@ public class TransactionService {
 
     @Autowired
     private TransactionRepository transactionRepository;
-
-//    @Autowired
-//    private CardService cardService;
+    @Autowired
+    private CardFeignClient cardService;
 
     public TransactionDTO createTransaction(TransactionCreateDTO createDTO) {
         // Validate cards exist
@@ -77,11 +80,9 @@ public class TransactionService {
                 .collect(Collectors.toList());
     }
 
-    public List<TransactionDTO> getTransactionsByCardId(String cardId) {
-        return transactionRepository.findByCardId(cardId)
-                .stream()
-                .map(this::convertToDTO)
-                .collect(Collectors.toList());
+    public Page<TransactionDTO> getTransactionsByCardId(String cardId, Pageable pageable) {
+        return transactionRepository.findByCardId(cardId, pageable)
+                .map(this::convertToDTO);
     }
 
     public List<TransactionDTO> getTransactionsByStatus(TransactionStatusEnum status) {
@@ -164,9 +165,9 @@ public class TransactionService {
     }
 
     private void validateCardExists(String cardId) {
-//        if (cardService.getCardById(cardId).isEmpty()) {
-//            throw new IllegalArgumentException("Card not found with ID: " + cardId);
-//        }
-        // TODO
+        ResponseEntity<CardDTO> response = cardService.getCardById(cardId);
+        if (!response.getStatusCode().is2xxSuccessful() || !response.hasBody()) {
+            throw new IllegalArgumentException("Card not found with ID: " + cardId);
+        }
     }
 }

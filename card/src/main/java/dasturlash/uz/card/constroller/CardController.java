@@ -2,13 +2,13 @@ package dasturlash.uz.card.constroller;
 
 import dasturlash.uz.card.dto.CardCreateDTO;
 import dasturlash.uz.card.dto.CardDTO;
+import dasturlash.uz.card.dto.CardDetailDTO;
 import dasturlash.uz.card.dto.StatusUpdateRequest;
 import dasturlash.uz.card.service.CardMessageService;
 import dasturlash.uz.card.service.CardService;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -43,6 +43,14 @@ public class CardController {
                 .orElse(ResponseEntity.ok().build());
     }
 
+    @GetMapping("/{id}/detail")
+    public ResponseEntity<CardDetailDTO> getCardDetailById(@PathVariable String id) {
+        log.info("getCardDetailById -> id = {} ", id);
+        return cardService.getCardDetailById(id)
+                .map(card -> ResponseEntity.ok(card))
+                .orElse(ResponseEntity.ok().build());
+    }
+
     @GetMapping
     public ResponseEntity<List<CardDTO>> getAllCards() {
         List<CardDTO> cards = cardService.getAllCards();
@@ -52,6 +60,12 @@ public class CardController {
     @GetMapping("/owner/{ownerId}")
     public ResponseEntity<List<CardDTO>> getCardsByOwnerId(@PathVariable String ownerId) {
         List<CardDTO> cards = cardService.getCardsByOwnerId(ownerId);
+        return ResponseEntity.ok(cards);
+    }
+
+    @GetMapping("/owner/{ownerId}/details")
+    public ResponseEntity<List<CardDetailDTO>> getCardDetailsByOwnerId(@PathVariable String ownerId) {
+        List<CardDetailDTO> cards = cardService.getCardDetailsByOwnerId(ownerId);
         return ResponseEntity.ok(cards);
     }
 

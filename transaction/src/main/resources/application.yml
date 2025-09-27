@@ -21,23 +21,15 @@ accounts:
 # Spring actuator enable all api's
 management:
   endpoints:
-    web:
-      exposure:
-        include: "*"
+    web.exposure.include: "*"
   health:
-    readiness-state:
-      enabled: true
-    liveness-state:
-      enabled: true
+    readiness-state.enabled: true
+    liveness-state.enabled: true
   endpoint:
-    shutdown:
-      access: unrestricted
-    health:
-      probes:
-        enabled: true
+    shutdown.access: unrestricted
+    health.probes.enabled: true
   info:
-    env:
-      enabled: true
+    env.enabled: true
 
 eureka:
   instance:
@@ -51,11 +43,9 @@ eureka:
 info:
   app:
     name: "transaction"
-    description: "Codeuz microservice Transaction application"
+    description: "Microservice Transaction application"
     version: "1.0.0"
 
 logging:
   level:
-    dasturlash:
-      uz:
-        transaction: INFO
+    dasturlash.uz.transaction: INFO
